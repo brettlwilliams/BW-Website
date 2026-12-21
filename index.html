@@ -842,6 +842,45 @@
         .mini-peek { transition: none; }
         .mini-controls button.postit-flag { transition: none; }
       }
+
+      /* ---------- Citation Investigation and Timeline Explorer ---------- */
+      .explorer-thumb {
+        display: block; width: 100%; max-width: 420px; height: auto;
+        margin: 10px 0 4px; border: 1px solid rgba(96,72,28,.4);
+        border-radius: 4px; box-shadow: 0 4px 10px rgba(40,24,4,.25);
+      }
+      .explorer-overlay {
+        position: fixed; inset: 0; z-index: 100; display: none;
+        padding: 18px;
+        background-color: #16365e;
+        background-image:
+          linear-gradient(rgba(160,200,240,.16) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(160,200,240,.16) 1px, transparent 1px),
+          linear-gradient(rgba(160,200,240,.07) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(160,200,240,.07) 1px, transparent 1px);
+        background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+      }
+      .explorer-overlay.open { display: block; }
+      .explorer-sheet {
+        position: relative; height: 100%; background: #fdfdfa;
+        border: 2px solid rgba(220,235,255,.85); border-radius: 6px;
+        box-shadow: 0 24px 60px rgba(0,0,0,.55); overflow: hidden;
+      }
+      .explorer-sheet object { display: block; width: 100%; height: 100%; border: 0; }
+      .explorer-close {
+        position: absolute; top: 10px; right: 12px; z-index: 2;
+        width: 42px; height: 42px; border-radius: 50%;
+        border: 2px solid rgba(220,235,255,.9);
+        background: #16365e; color: #eaf3ff;
+        font-size: 24px; line-height: 1; cursor: pointer;
+        box-shadow: 0 4px 12px rgba(0,0,0,.4);
+      }
+      .explorer-close:hover, .explorer-close:focus-visible { background: #1f4a7d; }
+      .explorer-caption {
+        position: absolute; left: 14px; bottom: 10px; z-index: 2;
+        color: #eaf3ff; font-size: 18px; text-shadow: 0 1px 4px rgba(0,0,0,.6);
+        pointer-events: none;
+      }
     </style>
   </head>
   <body>
@@ -939,6 +978,13 @@
                  data-peek="Racial Hereditarian Research Map — A series of projects identifying sources of racial hereditarian research: the LD4 talk, the Naive Bibliometrics map, and VOSviewer citation maps of some 350 papers.">
           <div class="card-top"><h2>Special Projects</h2><span class="callno">Z678.9</span></div>
           <div class="scroll-list" tabindex="0" aria-label="Projects, scrollable">
+            <article class="mini-card"><strong>Citation Investigation and Timeline Explorer</strong> — Remapping one of the articles from my 2023 BRIC keynote with a new piece of software I have been developing using Copilot: the citation network of the retracted Dipak Das paper, rebuilt as an explorable timeline map.
+              <img class="explorer-thumb" src="citation-explorer/thumbnail.jpg" alt="Thumbnail of the Dipak Das citation network map" loading="lazy">
+              <ul class="sub">
+                <li><a href="citation-explorer/compatible.svg" data-explorer="compatible" data-explorer-title="Citation Investigation and Timeline Explorer — compatible version">Compatible version</a> — the lighter map, for slower devices and older browsers.</li>
+                <li><a href="citation-explorer/complete.svg" data-explorer="complete" data-explorer-title="Citation Investigation and Timeline Explorer — full version">Full version</a> — the complete citation network.</li>
+                <li><a href="https://docs.google.com/presentation/d/1-qHwvF0o2nPNlrEJW-qnC2S-IRNxsmQndavTBWrkdrM/edit?usp=sharing" target="_blank" rel="noopener">Visualizing the Impact of Academic Misconduct in the Health Sciences: The Citation Networks of Retracted Papers</a> — BRIC 2023 keynote, June 8, 2023, the presentation this remaps.</li>
+              </ul></article>
             <article class="mini-card"><strong>Racial Hereditarian Research Map</strong> — A series of projects identifying sources of racial hereditarian research
               <ul class="sub">
                 <li><a href="https://2026ld4.sched.com/event/2Wj8W/naive-bibliometrics-the-ongoing-bibliometric-impact-of-a-racist-article" target="_blank" rel="noopener">Naive Bibliometrics: The ongoing bibliometric impact of a racist article</a> — LD4 Conference on Linked Data, September 28, 2026.</li>
@@ -1237,6 +1283,48 @@
           render();
         }
         $$('.scroll-list', deckEl).forEach(makeStack);
+      })();
+    </script>
+    <div class="explorer-overlay" id="explorer-overlay" role="dialog" aria-modal="true" aria-label="Citation Investigation and Timeline Explorer" hidden>
+      <div class="explorer-sheet">
+        <button class="explorer-close" id="explorer-close" type="button" aria-label="Close">&times;</button>
+        <object id="explorer-frame" type="image/svg+xml" data="" aria-label="Citation network map"></object>
+        <div class="explorer-caption" id="explorer-caption"></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+        'use strict';
+        var overlay = document.getElementById('explorer-overlay');
+        var frame = document.getElementById('explorer-frame');
+        var caption = document.getElementById('explorer-caption');
+        var closeBtn = document.getElementById('explorer-close');
+        var lastFocus = null;
+        function open(link) {
+          lastFocus = link;
+          frame.setAttribute('data', link.getAttribute('href'));
+          caption.textContent = link.getAttribute('data-explorer-title') || '';
+          overlay.hidden = false;
+          overlay.classList.add('open');
+          document.body.style.overflow = 'hidden';
+          closeBtn.focus();
+        }
+        function close() {
+          overlay.classList.remove('open');
+          overlay.hidden = true;
+          frame.setAttribute('data', '');
+          document.body.style.overflow = '';
+          if (lastFocus) lastFocus.focus();
+        }
+        document.addEventListener('click', function (e) {
+          var link = e.target.closest ? e.target.closest('a[data-explorer]') : null;
+          if (link) { e.preventDefault(); open(link); }
+        });
+        closeBtn.addEventListener('click', close);
+        overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && overlay.classList.contains('open')) close();
+        });
       })();
     </script>
   </body>
