@@ -981,8 +981,8 @@
             <article class="mini-card"><strong>Citation Investigation and Timeline Explorer</strong> — Remapping one of the articles from my 2023 BRIC keynote with CITE, a new piece of software I have been developing using Copilot. This is an example of one of the outputs:  <ul><li>the incoming citation network</li> <li>from 2016 to 2026</li> <li>of one retracted Dipak Das paper</li></ul>. Both the Compatible and the Complete SVG files were exported from CITE in one operation
               <img class="explorer-thumb" src="citation-explorer/thumbnail.jpg" alt="Thumbnail of the Dipak Das citation network map" loading="lazy">
               <ul class="sub">
-                <li><a href="citation-explorer/compatible.svg" data-explorer="compatible" data-explorer-title="Citation Investigation and Timeline Explorer — compatible version">Compatible version</a> — the lighter map, for slower devices and older browsers.</li>
-                <li><a href="citation-explorer/complete.svg" data-explorer="complete" data-explorer-title="Citation Investigation and Timeline Explorer — full version">Full version</a> — the complete citation network.</li>
+                <li><a href="citation-explorer/compatible.svg" data-explorer="compatible" data-explorer-title="compatible">Compatible version</a> — the lighter map, for slower devices and older browsers.</li>
+                <li><a href="citation-explorer/complete.svg" data-explorer="complete" data-explorer-title="full">Full version</a> — the complete citation network.</li>
                 <li><a href="https://docs.google.com/presentation/d/1-qHwvF0o2nPNlrEJW-qnC2S-IRNxsmQndavTBWrkdrM/edit?usp=sharing" target="_blank" rel="noopener">Visualizing the Impact of Academic Misconduct in the Health Sciences: The Citation Networks of Retracted Papers</a> — BRIC 2023 keynote, June 8, 2023</li>
               </ul></article>
             <article class="mini-card"><strong>Racial Hereditarian Research Map</strong> — A series of projects identifying sources of racial hereditarian research
@@ -1303,7 +1303,7 @@
         function open(link) {
           lastFocus = link;
           frame.setAttribute('data', link.getAttribute('href'));
-          caption.textContent = link.getAttribute('data-explorer-title') || '';
+          caption.textContent = 'CITE \u00A9 Brett Williams ' + new Date().getFullYear() + ' \u2014 ' + (link.getAttribute('data-explorer-title') || '');
           overlay.hidden = false;
           overlay.classList.add('open');
           document.body.style.overflow = 'hidden';
